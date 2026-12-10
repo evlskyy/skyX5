@@ -2,13 +2,13 @@
   <img src="assets/skyX⁵.svg" alt="skyX⁵, made with 🖤" width="100%">
 </p>
 
-### Professional Web Penetration Testing Framework 🐞
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-Kali%20Linux-557C94?style=for-the-badge&logo=linux&logoColor=white)](https://kali.org)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-1.0.0-6366f1?style=for-the-badge)]()
 
+### Professional Web Penetration Testing Framework 🐞
 > One tool. Every phase. Professional reports.
 
 **⚠️ FOR AUTHORIZED PENETRATION TESTING ONLY ⚠️**
