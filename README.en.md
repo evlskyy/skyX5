@@ -22,10 +22,6 @@
 
 ---
 
-<p align="center">
-  <img src="assets/skyX-logo.png" alt="skyX⁵, made with 🖤" width="240">
-</p>
-
 <a id="bahasa-indonesia"></a>
 ## 🇮🇩 Bahasa Indonesia
 
