@@ -2,13 +2,13 @@
   <img src="assets/skyX⁵.svg" alt="skyX⁵, made with 🖤" width="100%">
 </p>
 
-### Framework Penetrasi Web Profesional 🐞
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-Kali%20Linux-557C94?style=for-the-badge&logo=linux&logoColor=white)](https://kali.org)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-1.0.0-6366f1?style=for-the-badge)]()
 
+### Framework Penetrasi Web Profesional 🐞
 > Satu tools. Setiap fase. Laporan skyX⁵ .
 
 **⚠️ HANYA UNTUK UJI PENETRASI YANG BERIZIN ⚠️**
@@ -168,8 +168,8 @@ skyX⁵ hanya untuk pengujian keamanan yang berizin. Uji di sistem yang kamu pun
 
 <div align="center">
 
-**skyX v1.0.0** · Dibangun oleh [HackOps Academy](https://github.com/hackops-academy) · Licensi MIT
-
-Icon cobra: delapouite, game-icons.net, CC-BY 3.0
+**skyX⁵ v1.0.0** 
+Dibangun oleh HackOps Academy · Licensi MIT
+Icon cobra: delapouite, game-icons.net, CC-BY 3.0 | iamsky⁵ made with 🖤
 
 </div>
