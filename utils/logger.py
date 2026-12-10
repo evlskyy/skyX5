@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Logging setup for NightX."""
+"""Logging setup for skyX."""
 import logging
 
 def setup_logger(level: int = logging.WARNING):
@@ -8,4 +8,4 @@ def setup_logger(level: int = logging.WARNING):
         format="%(asctime)s [%(levelname)s] %(message)s",
         datefmt="%H:%M:%S",
     )
-    return logging.getLogger("nightx")
+    return logging.getLogger("skyX")

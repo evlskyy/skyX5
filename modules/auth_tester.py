@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NightX — Authentication Security Testing Module"""
+"""skyX — Authentication Security Testing Module"""
 import asyncio, base64, json, re
 from typing import Dict, List, Optional
 import httpx
@@ -47,7 +47,7 @@ class AuthTester:
             try:
                 async with httpx.AsyncClient(timeout=8, verify=False,
                     follow_redirects=True,
-                    headers={"User-Agent":"Mozilla/5.0 NightX/1.0"}) as c:
+                    headers={"User-Agent":"Mozilla/5.0 skyX/1.0"}) as c:
                     return await c.get(url)
             except Exception:
                 return None
@@ -56,7 +56,7 @@ class AuthTester:
                     json_data: Dict = None, headers: Dict = None) -> Optional[httpx.Response]:
         async with self.sem:
             try:
-                h = {"User-Agent":"Mozilla/5.0 NightX/1.0", **(headers or {})}
+                h = {"User-Agent":"Mozilla/5.0 skyX/1.0", **(headers or {})}
                 async with httpx.AsyncClient(timeout=8, verify=False,
                     follow_redirects=True, headers=h) as c:
                     if json_data:

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-NightX - Professional Web Penetration Testing Framework
+skyX - Professional Web Penetration Testing Framework
 Author  : HackOps Academy
-GitHub  : https://github.com/hackops-academy/nightx
+GitHub  : https://github.com/evlskyy/skyX⁵
 Version : 1.0.0
 License : MIT
 """
@@ -13,6 +13,52 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
+from utils.i18n import set_language, t
+
+def _extract_lang_argv(argv):
+    """Pull --lang/-l/--lang=id out of argv so Typer never sees it."""
+    lang = None
+    out = []
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg in ("--lang", "-l") and i + 1 < len(argv):
+            lang = argv[i + 1]
+            i += 2
+            continue
+        if arg.startswith("--lang="):
+            lang = arg.split("=", 1)[1]
+            i += 1
+            continue
+        out.append(arg)
+        i += 1
+    return out, lang
+
+sys.argv, _cli_lang = _extract_lang_argv(sys.argv)
+set_language(_cli_lang or os.environ.get("SKYX_LANG", "en"))
+
+# Optional upstream proxy (set by the spas1XSS dashboard as SKYX_PROXY).
+# httpx does not read proxy env vars, so patch AsyncClient to inject it.
+SKYX_PROXY = os.environ.get("SKYX_PROXY", "").strip()
+if SKYX_PROXY:
+    import httpx as _httpx
+    _BaseAsyncClient = _httpx.AsyncClient
+
+    class _ProxyAsyncClient(_BaseAsyncClient):
+        def __init__(self, *args, **kwargs):
+            kwargs.setdefault("proxy", SKYX_PROXY)
+            super().__init__(*args, **kwargs)
+
+    _httpx.AsyncClient = _ProxyAsyncClient
+
+if len(sys.argv) == 1 and sys.stdin.isatty():
+    from rich.prompt import Prompt
+    _choice = Prompt.ask(
+        f"[bold #6366f1]{t('lang_prompt')}[/bold #6366f1]\n"
+        f"[dim]{t('lang_choice')}[/dim]",
+        choices=["1", "2"], default="1")
+    set_language("id" if _choice == "1" else "en")
+
 # ── Intercept --help / no args BEFORE typer so we show our custom menu ────────
 if len(sys.argv) == 1 or (len(sys.argv) == 2 and sys.argv[1] in ("--help", "-h", "help")):
     from rich.console import Console
@@ -21,156 +67,143 @@ if len(sys.argv) == 1 or (len(sys.argv) == 2 and sys.argv[1] in ("--help", "-h",
     from rich         import box
     c = Console()
 
-    BANNER = """\
- ███╗   ██╗██╗ ██████╗ ██╗  ██╗████████╗██╗  ██╗
- ████╗  ██║██║██╔════╝ ██║  ██║╚══██╔══╝╚██╗██╔╝
- ██╔██╗ ██║██║██║  ███╗███████║   ██║    ╚███╔╝ 
- ██║╚██╗██║██║██║   ██║██╔══██║   ██║    ██╔██╗ 
- ██║ ╚████║██║╚██████╔╝██║  ██║   ██║   ██╔╝ ██╗
- ╚═╝  ╚═══╝╚═╝ ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝"""
+    BANNER = "skyX"
 
     c.print(f"\n[bold #6366f1]{BANNER}[/bold #6366f1]")
     c.print(Panel(
-        "[bold green]v1.0.0[/bold green]  [dim]│[/dim]  "
-        "[#a5b4fc]Professional Web Penetration Testing Framework[/#a5b4fc]  "
-        "[dim]│[/dim]  [yellow]⚠ Authorized Testing Only[/yellow]  "
-        "[dim]│[/dim]  [dim]github.com/hackops-academy/nightx[/dim]",
+        f"[bold green]v1.0.0[/bold green]  [dim]│[/dim]  "
+        f"[#a5b4fc]{t('banner_tagline')}[/#a5b4fc]  "
+        f"[dim]│[/dim]  [yellow]{t('banner_authorized')}[/yellow]  "
+        f"[dim]│[/dim]  [dim]{t('banner_github')}[/dim]",
         border_style="#6366f1", padding=(0,2)))
     c.print()
 
     # About
     c.print(Panel(
-        "[white]NightX is a modular, async web penetration testing framework.\n"
-        "It combines recon · fingerprinting · vuln scanning · auth testing · API auditing\n"
-        "into one tool with professional HTML / JSON / TXT reports.[/white]",
-        title="[bold #a5b4fc]About[/bold #a5b4fc]",
+        f"[white]{t('about_body')}[/white]",
+        title=f"[bold #a5b4fc]{t('about_title')}[/bold #a5b4fc]",
         border_style="#4338ca", padding=(0,2)))
+    c.print()
+    c.print(f"[dim]{t('lang_hint')}[/dim]")
     c.print()
 
     # Commands
     ct = Table(box=box.ROUNDED, border_style="#6366f1", header_style="bold #6366f1",
-               title="[bold #6366f1]⚡ Commands[/bold #6366f1]",
+               title=f"[bold #6366f1]{t('commands_title')}[/bold #6366f1]",
                title_justify="left", padding=(0,1), show_lines=True, min_width=88)
-    ct.add_column("Command",      style="bold #a5b4fc", min_width=14, no_wrap=True)
-    ct.add_column("Description",  style="white",        min_width=48)
-    ct.add_column("Example",      style="dim yellow",   min_width=36)
-    ct.add_row("scan",        "Full pentest — runs ALL 6 modules in sequence",       "nightx scan https://target.com")
-    ct.add_row("headers",     "Security headers check + cookie audit + score/100",   "nightx headers https://target.com")
-    ct.add_row("vuln",        "SQLi · XSS · SSRF · CORS · Path Traversal · CMDi",   "nightx vuln https://target.com")
-    ct.add_row("subdomains",  "DNS brute-force + certificate transparency (crt.sh)", "nightx subdomains target.com")
-    ct.add_row("fingerprint", "CMS · WAF · Frameworks · 40+ sensitive path checks", "nightx fingerprint https://target.com")
-    ct.add_row("api",         "IDOR · GraphQL · Mass assignment · Broken auth",      "nightx api https://target.com")
-    ct.add_row("list-scans",  "View all previous scans from local database",         "nightx list-scans")
+    ct.add_column(t('col_command'),      style="bold #a5b4fc", min_width=14, no_wrap=True)
+    ct.add_column(t('col_description'),  style="white",        min_width=48)
+    ct.add_column(t('col_example'),      style="dim yellow",   min_width=36)
+    ct.add_row("scan",        t('cmd_scan_desc'),       "skyX scan https://target.com")
+    ct.add_row("headers",     t('cmd_headers_desc'),   "skyX headers https://target.com")
+    ct.add_row("vuln",        t('cmd_vuln_desc'),   "skyX vuln https://target.com")
+    ct.add_row("subdomains",  t('cmd_subdomains_desc'), "skyX subdomains target.com")
+    ct.add_row("fingerprint", t('cmd_fingerprint_desc'), "skyX fingerprint https://target.com")
+    ct.add_row("api",         t('cmd_api_desc'),      "skyX api https://target.com")
+    ct.add_row("list-scans",  t('cmd_list_scans_desc'),  "skyX list-scans")
     c.print(ct)
     c.print()
 
     # Scan flags
     sf = Table(box=box.SIMPLE_HEAVY, border_style="yellow", header_style="bold yellow",
-               title="[bold yellow]🔍 nightx scan — Flags[/bold yellow]",
+               title=f"[bold yellow]{t('scan_flags_title')}[/bold yellow]",
                title_justify="left", padding=(0,1), show_lines=True, min_width=88)
-    sf.add_column("Flag",                  style="bold green", min_width=26, no_wrap=True)
-    sf.add_column("Short",                 style="#a5b4fc",    min_width=6,  no_wrap=True)
-    sf.add_column("Default",              style="dim",        min_width=12)
-    sf.add_column("Description",          style="white",      min_width=42)
-    sf.add_row("--output PATH",           "-o", "./reports", "Directory to save the report")
-    sf.add_row("--threads INT",           "-t", "10",        "Number of concurrent threads")
-    sf.add_row("--wordlist PATH",         "-w", "built-in",  "Custom subdomain wordlist file")
-    sf.add_row("--format [html|json|txt]","-f", "html",      "Report output format")
-    sf.add_row("--verbose",               "-v", "off",       "Show detailed output for every phase")
-    sf.add_row("--skip-subdomains",       "—",  "off",       "Skip subdomain enumeration phase")
-    sf.add_row("--skip-vuln",             "—",  "off",       "Skip vulnerability scanning phase")
-    sf.add_row("--skip-auth",             "—",  "off",       "Skip authentication testing phase")
-    sf.add_row("--skip-api",              "—",  "off",       "Skip API security testing phase")
+    sf.add_column(t('col_flag'),                  style="bold green", min_width=26, no_wrap=True)
+    sf.add_column(t('col_short'),                 style="#a5b4fc",    min_width=6,  no_wrap=True)
+    sf.add_column(t('col_default'),              style="dim",        min_width=12)
+    sf.add_column(t('col_description'),          style="white",      min_width=42)
+    sf.add_row("--output PATH",           "-o", "./reports", t('flag_output_desc'))
+    sf.add_row("--threads INT",           "-t", "10",        t('flag_threads_desc'))
+    sf.add_row("--wordlist PATH",         "-w", "built-in",  t('flag_wordlist_desc'))
+    sf.add_row("--format [html|json|txt]","-f", "html",      t('flag_format_desc'))
+    sf.add_row("--verbose",               "-v", "off",       t('flag_verbose_desc'))
+    sf.add_row("--skip-subdomains",       "—",  "off",       t('flag_skip_subdomains_desc'))
+    sf.add_row("--skip-vuln",             "—",  "off",       t('flag_skip_vuln_desc'))
+    sf.add_row("--skip-auth",             "—",  "off",       t('flag_skip_auth_desc'))
+    sf.add_row("--skip-api",              "—",  "off",       t('flag_skip_api_desc'))
     c.print(sf)
     c.print()
 
     # Other flags
     of = Table(box=box.SIMPLE_HEAVY, border_style="#a5b4fc", header_style="bold #a5b4fc",
-               title="[bold #a5b4fc]🔧 Other Commands — Flags[/bold #a5b4fc]",
+               title=f"[bold #a5b4fc]{t('other_flags_title')}[/bold #a5b4fc]",
                title_justify="left", padding=(0,1), show_lines=True, min_width=88)
     of.add_column("Command",     style="bold #a5b4fc", min_width=14, no_wrap=True)
     of.add_column("Flag",        style="bold green",   min_width=20, no_wrap=True)
     of.add_column("Short",       style="#a5b4fc",      min_width=6,  no_wrap=True)
     of.add_column("Default",     style="dim",          min_width=10)
-    of.add_column("Description", style="white",        min_width=34)
-    of.add_row("subdomains","--threads INT",   "-t","20",      "Concurrent DNS threads")
+    of.add_column(t('col_description'), style="white",      min_width=34)
+    of.add_row("subdomains","--threads INT",   "-t","20",      t('other_sub_threads_desc'))
     of.add_row("subdomains","--wordlist PATH", "-w","built-in","Custom wordlist path")
-    of.add_row("subdomains","--output PATH",   "-o","none",    "Save results to file")
-    of.add_row("subdomains","--verbose",       "-v","off",     "Show every attempt")
+    of.add_row("subdomains","--output PATH",   "-o","none",    t('other_sub_output_desc'))
+    of.add_row("subdomains","--verbose",       "-v","off",     t('other_sub_verbose_desc'))
     of.add_row("──────────","─────────────────","─", "────────","──────────────────────────────────")
-    of.add_row("vuln",      "--threads INT",   "-t","10",      "Concurrent request threads")
-    of.add_row("vuln",      "--verbose",       "-v","off",     "Show all payloads tested")
+    of.add_row("vuln",      "--threads INT",   "-t","10",      t('other_vuln_threads_desc'))
+    of.add_row("vuln",      "--verbose",       "-v","off",     t('other_vuln_verbose_desc'))
     of.add_row("──────────","─────────────────","─", "────────","──────────────────────────────────")
-    of.add_row("headers",   "--verbose",       "-v","off",     "Show full header value details")
+    of.add_row("headers",   "--verbose",       "-v","off",     t('other_headers_verbose_desc'))
     of.add_row("──────────","─────────────────","─", "────────","──────────────────────────────────")
-    of.add_row("fingerprint","--verbose",      "-v","off",     "Show every path probe attempt")
+    of.add_row("fingerprint","--verbose",      "-v","off",     t('other_fp_verbose_desc'))
     of.add_row("──────────","─────────────────","─", "────────","──────────────────────────────────")
-    of.add_row("api",       "--spec URL/PATH", "-s","auto",    "OpenAPI/Swagger spec URL or path")
-    of.add_row("api",       "--verbose",       "-v","off",     "Show all API test details")
+    of.add_row("api",       "--spec URL/PATH", "-s","auto",    t('other_api_spec_desc'))
+    of.add_row("api",       "--verbose",       "-v","off",     t('other_api_verbose_desc'))
     c.print(of)
     c.print()
 
     # Examples
     c.print(Panel(
         "[dim]# Full scan — verbose, 20 threads[/dim]\n"
-        "[bold green]nightx scan https://target.com -v -t 20[/bold green]\n\n"
+        "[bold green]skyX scan https://target.com -v -t 20[/bold green]\n\n"
         "[dim]# Full scan — JSON report to custom folder[/dim]\n"
-        "[bold green]nightx scan https://target.com -f json -o ~/reports[/bold green]\n\n"
+        "[bold green]skyX scan https://target.com -f json -o ~/reports[/bold green]\n\n"
         "[dim]# Fast scan — skip subdomains (slowest phase)[/dim]\n"
-        "[bold green]nightx scan https://target.com --skip-subdomains -t 30[/bold green]\n\n"
+        "[bold green]skyX scan https://target.com --skip-subdomains -t 30[/bold green]\n\n"
         "[dim]# Recon only — no vuln/auth/api[/dim]\n"
-        "[bold green]nightx scan https://target.com --skip-vuln --skip-auth --skip-api[/bold green]\n\n"
+        "[bold green]skyX scan https://target.com --skip-vuln --skip-auth --skip-api[/bold green]\n\n"
         "[dim]# Subdomain enum with SecLists[/dim]\n"
-        "[bold green]nightx subdomains target.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -t 100[/bold green]\n\n"
+        "[bold green]skyX subdomains target.com -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt -t 100[/bold green]\n\n"
         "[dim]# Vulnerability scan only[/dim]\n"
-        "[bold green]nightx vuln https://target.com -v -t 15[/bold green]\n\n"
+        "[bold green]skyX vuln https://target.com -v -t 15[/bold green]\n\n"
         "[dim]# Security headers check[/dim]\n"
-        "[bold green]nightx headers https://target.com -v[/bold green]\n\n"
+        "[bold green]skyX headers https://target.com -v[/bold green]\n\n"
         "[dim]# API test with Swagger spec[/dim]\n"
-        "[bold green]nightx api https://target.com -s https://target.com/swagger.json -v[/bold green]\n\n"
+        "[bold green]skyX api https://target.com -s https://target.com/swagger.json -v[/bold green]\n\n"
         "[dim]# Legal practice target[/dim]\n"
-        "[bold green]nightx scan http://testphp.vulnweb.com --skip-subdomains -v[/bold green]",
-        title="[bold green]💡 Examples[/bold green]",
+        "[bold green]skyX scan http://testphp.vulnweb.com --skip-subdomains -v[/bold green]",
+        title=f"[bold green]{t('examples_title')}[/bold green]",
         border_style="green", padding=(1,2)))
     c.print()
 
     # Modules
     mt = Table(box=box.ROUNDED, border_style="dim", header_style="bold white",
-               title="[bold white]🧩 What Each Module Detects[/bold white]",
+               title=f"[bold white]{t('modules_title')}[/bold white]",
                title_justify="left", padding=(0,1), show_lines=True, min_width=88)
-    mt.add_column("Module",   style="bold #a5b4fc", min_width=14, no_wrap=True)
-    mt.add_column("Detects",  style="white",        min_width=70)
-    mt.add_row("headers",     "HSTS · CSP · X-Frame-Options · X-Content-Type-Options · Referrer-Policy · Permissions-Policy · COOP · CORP · COEP · Cookie flags · Info-disclosure headers")
-    mt.add_row("subdomains",  "DNS brute-force (100+ built-in) · crt.sh CT logs · Live host detection · IP resolution · HTTP status")
-    mt.add_row("fingerprint", "CMS: WordPress/Drupal/Joomla/Magento/Shopify · WAF: Cloudflare/Akamai/Imperva/Sucuri/ModSecurity/F5 · Frameworks: React/Angular/Vue/Laravel/Django · 40+ sensitive paths")
-    mt.add_row("vuln",        "SQL Injection · Reflected XSS · Open Redirect · SSRF · Path Traversal · Command Injection · CORS Misconfiguration · Clickjacking")
-    mt.add_row("auth",        "20 default credential pairs · JWT: alg:none/weak-secret/no-expiry · Session entropy · Brute-force protection · CAPTCHA detection")
-    mt.add_row("api",         "Swagger/OpenAPI exposure · IDOR · GraphQL introspection · Mass assignment · Broken auth · Unauthenticated access · Verbose errors")
+    mt.add_column(t('col_module'),   style="bold #a5b4fc", min_width=14, no_wrap=True)
+    mt.add_column(t('col_detects'),  style="white",        min_width=70)
+    mt.add_row("headers",     t('module_headers_desc'))
+    mt.add_row("subdomains",  t('module_subdomains_desc'))
+    mt.add_row("fingerprint", t('module_fingerprint_desc'))
+    mt.add_row("vuln",        t('module_vuln_desc'))
+    mt.add_row("auth",        t('module_auth_desc'))
+    mt.add_row("api",         t('module_api_desc'))
     c.print(mt)
     c.print()
 
     # Reports & Legal
     c.print(Panel(
-        "[bold]HTML[/bold]  [#a5b4fc]-f html[/#a5b4fc] [dim](default)[/dim]  Dark-themed professional report · open in any browser\n"
-        "[bold]JSON[/bold]  [#a5b4fc]-f json[/#a5b4fc]              Machine-readable · integrate with other tools\n"
-        "[bold]TXT [/bold]  [#a5b4fc]-f txt [/#a5b4fc]              Plain text summary\n\n"
-        "[dim]Reports:[/dim] [yellow]./reports/[/yellow]   "
-        "[dim]History:[/dim] [yellow]~/.nightx/scans.db[/yellow]   "
-        "[dim]Uninstall:[/dim] [yellow]sudo bash /opt/nightx/uninstall.sh[/yellow]",
-        title="[bold #6366f1]📄 Reports & Info[/bold #6366f1]",
+        f"{t('reports_html')}\n"
+        f"{t('reports_json')}\n"
+        f"{t('reports_txt')}\n\n"
+        f"[dim]Reports:[/dim] [yellow]./reports/[/yellow]   "
+        f"[dim]History:[/dim] [yellow]~/.skyX/scans.db[/yellow]   "
+        f"[dim]Uninstall:[/dim] [yellow]sudo bash /opt/skyX/uninstall.sh[/yellow]",
+        title=f"[bold #6366f1]{t('reports_title')}[/bold #6366f1]",
         border_style="#4338ca", padding=(0,2)))
     c.print()
 
     c.print(Panel(
-        "[bold red]⚠  FOR AUTHORIZED PENETRATION TESTING ONLY[/bold red]\n"
-        "[dim]Only test systems you own or have explicit written permission to test.\n"
-        "Unauthorized scanning is illegal under CFAA, Computer Misuse Act and similar laws.[/dim]\n\n"
-        "[dim]Legal practice targets:[/dim]\n"
-        "  [#a5b4fc]http://testphp.vulnweb.com[/#a5b4fc]   Acunetix intentionally vulnerable site\n"
-        "  [#a5b4fc]https://hackthebox.com[/#a5b4fc]       Professional CTF lab environment\n"
-        "  [#a5b4fc]https://tryhackme.com[/#a5b4fc]        Beginner-friendly guided labs\n"
-        "  [#a5b4fc]http://localhost/dvwa[/#a5b4fc]        DVWA — local vulnerable web app",
-        title="[bold red]⚖  Legal Notice[/bold red]",
+        f"[dim]{t('legal_body')}[/dim]",
+        title=f"[bold red]{t('legal_title')}[/bold red]",
         border_style="red", padding=(0,2)))
     c.print()
     sys.exit(0)
@@ -178,7 +211,7 @@ if len(sys.argv) == 1 or (len(sys.argv) == 2 and sys.argv[1] in ("--help", "-h",
 # ── Version flag ──────────────────────────────────────────────────────────────
 if len(sys.argv) == 2 and sys.argv[1] in ("--version", "-V"):
     from rich.console import Console
-    Console().print("[bold #6366f1]NightX[/bold #6366f1] [bold green]v1.0.0[/bold green]")
+    Console().print("[bold #6366f1]skyX[/bold #6366f1] [bold green]v1.0.0[/bold green]")
     sys.exit(0)
 
 # ── Normal imports (only when actually running a command) ─────────────────────
@@ -202,28 +235,22 @@ console = Console()
 logger  = setup_logger()
 
 app = typer.Typer(
-    name="nightx",
+    name="skyX",
     add_completion=False,
     invoke_without_command=True,
     no_args_is_help=False,
     rich_markup_mode=None,
 )
 
-BANNER = """\
- ███╗   ██╗██╗ ██████╗ ██╗  ██╗████████╗██╗  ██╗
- ████╗  ██║██║██╔════╝ ██║  ██║╚══██╔══╝╚██╗██╔╝
- ██╔██╗ ██║██║██║  ███╗███████║   ██║    ╚███╔╝ 
- ██║╚██╗██║██║██║   ██║██╔══██║   ██║    ██╔██╗ 
- ██║ ╚████║██║╚██████╔╝██║  ██║   ██║   ██╔╝ ██╗
- ╚═╝  ╚═══╝╚═╝ ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝"""
+BANNER = "skyX"
 
 def print_banner():
     console.print(f"\n[bold #6366f1]{BANNER}[/bold #6366f1]")
     console.print(Panel(
-        "[bold green]v1.0.0[/bold green]  [dim]│[/dim]  "
-        "[#a5b4fc]Professional Web Penetration Testing Framework[/#a5b4fc]  "
-        "[dim]│[/dim]  [yellow]⚠ Authorized Testing Only[/yellow]  "
-        "[dim]│[/dim]  [dim]github.com/hackops-academy/nightx[/dim]",
+        f"[bold green]v1.0.0[/bold green]  [dim]│[/dim]  "
+        f"[#a5b4fc]{t('banner_tagline')}[/#a5b4fc]  "
+        f"[dim]│[/dim]  [yellow]{t('banner_authorized')}[/yellow]  "
+        f"[dim]│[/dim]  [dim]{t('banner_github')}[/dim]",
         border_style="#6366f1", padding=(0,2)))
     console.print()
 
@@ -256,15 +283,15 @@ def full_scan(
     cfg = Table(box=box.SIMPLE, show_header=False, padding=(0,1))
     cfg.add_column(style="bold green", min_width=14)
     cfg.add_column(style="#a5b4fc")
-    cfg.add_row("🎯 Target",  target)
-    cfg.add_row("📁 Output",  output)
-    cfg.add_row("🧵 Threads", str(threads))
-    cfg.add_row("📄 Format",  report_format)
-    cfg.add_row("🔍 Verbose", "yes" if verbose else "no")
+    cfg.add_row(t('cfg_target'),  target)
+    cfg.add_row(t('cfg_output'),  output)
+    cfg.add_row(t('cfg_threads'), str(threads))
+    cfg.add_row(t('cfg_format'),  report_format)
+    cfg.add_row(t('cfg_verbose'), "yes" if verbose else "no")
     skipped = [s for s,f in [("subdomains",skip_subdomains),("vuln",skip_vuln),
                                ("auth",skip_auth),("api",skip_api)] if f]
-    if skipped: cfg.add_row("⏭  Skipping", ", ".join(skipped))
-    console.print(Panel(cfg, title="[bold yellow]Scan Configuration[/bold yellow]", border_style="yellow"))
+    if skipped: cfg.add_row(t('cfg_skipping'), ", ".join(skipped))
+    console.print(Panel(cfg, title=f"[bold yellow]{t('scan_config_title')}[/bold yellow]", border_style="yellow"))
     console.print()
 
     db      = Database()
@@ -325,23 +352,23 @@ async def _run(target,results,db,scan_id,threads,wordlist,
     db.complete_scan(scan_id)
 
 def _summary(results, path):
-    console.print(); console.rule("[bold green]✅ Scan Complete[/bold green]")
+    console.print(); console.rule(f"[bold green]{t('scan_complete')}[/bold green]")
     v = results.get("vulnerabilities",[])
-    t = Table(title="Scan Summary",box=box.DOUBLE_EDGE,border_style="green",show_lines=True,min_width=55)
-    t.add_column("Category",style="#a5b4fc",min_width=26)
-    t.add_column("Count",style="white",justify="center",min_width=8)
-    t.add_column("Details",style="dim",min_width=26)
-    t.add_row("Subdomains Found",  str(len(results.get("subdomains",[]))),"Active hosts")
-    t.add_row("Total Vulns",       str(len(v)),"All severities")
-    t.add_row("[bold red]🔴 Critical[/bold red]",str(sum(1 for x in v if x.get("severity")=="CRITICAL")),"Immediate action")
-    t.add_row("[red]🟠 High[/red]",             str(sum(1 for x in v if x.get("severity")=="HIGH")),"High priority")
-    t.add_row("[yellow]🟡 Medium[/yellow]",     str(sum(1 for x in v if x.get("severity")=="MEDIUM")),"Should fix")
-    t.add_row("[cyan]🟢 Low[/cyan]",            str(sum(1 for x in v if x.get("severity")=="LOW")),"Best practice")
-    t.add_row("Header Issues",     str(len(results.get("header_findings",[]))),"Misconfigs")
-    t.add_row("Auth Findings",     str(len(results.get("auth_findings",[]))),"Auth issues")
-    t.add_row("API Findings",      str(len(results.get("api_findings",[]))),"API issues")
-    console.print(t)
-    console.print(f"\n[bold green]📄 Report:[/bold green] [#a5b4fc]{path}[/#a5b4fc]\n")
+    summary = Table(title=t('summary_title'),box=box.DOUBLE_EDGE,border_style="green",show_lines=True,min_width=55)
+    summary.add_column("Category",style="#a5b4fc",min_width=26)
+    summary.add_column("Count",style="white",justify="center",min_width=8)
+    summary.add_column("Details",style="dim",min_width=26)
+    summary.add_row(t('sum_subdomains'),  str(len(results.get("subdomains",[]))),"Active hosts")
+    summary.add_row(t('sum_vulns'),       str(len(v)),"All severities")
+    summary.add_row(f"[bold red]{t('sum_critical')}[/bold red]",str(sum(1 for x in v if x.get("severity")=="CRITICAL")),t('sum_immediate'))
+    summary.add_row(f"[red]{t('sum_high')}[/red]",             str(sum(1 for x in v if x.get("severity")=="HIGH")),t('sum_high_priority'))
+    summary.add_row(f"[yellow]{t('sum_medium')}[/yellow]",     str(sum(1 for x in v if x.get("severity")=="MEDIUM")),t('sum_should_fix'))
+    summary.add_row(f"[cyan]{t('sum_low')}[/cyan]",            str(sum(1 for x in v if x.get("severity")=="LOW")),t('sum_best_practice'))
+    summary.add_row(t('sum_headers'),     str(len(results.get("header_findings",[]))),t('sum_misconfigs'))
+    summary.add_row(t('sum_auth'),        str(len(results.get("auth_findings",[]))),t('sum_auth_issues'))
+    summary.add_row(t('sum_api'),         str(len(results.get("api_findings",[]))),t('sum_api_issues'))
+    console.print(summary)
+    console.print(f"\n[bold green]{t('report_label')}[/bold green] [#a5b4fc]{path}[/#a5b4fc]\n")
 
 # ══ subdomains ════════════════════════════════════════════════════════════════
 @app.command("subdomains",help="Enumerate subdomains via DNS brute-force + certificate transparency.")
@@ -402,26 +429,26 @@ def cmd_api(
     asyncio.run(APITester(normalize(target),spec_url=spec,verbose=verbose).test_all())
 
 # ══ list-scans ════════════════════════════════════════════════════════════════
-@app.command("list-scans",help="Show all previous scans stored in ~/.nightx/scans.db")
+@app.command("list-scans",help="Show all previous scans stored in ~/.skyX/scans.db")
 def cmd_list_scans():
     print_banner()
     db    = Database()
     scans = db.get_all_scans()
     if not scans:
-        console.print(Panel("[yellow]No scans yet.\n\n[/yellow]"
-                            "[bold green]nightx scan https://target.com[/bold green]",
+        console.print(Panel(f"[yellow]{t('no_scans')}\n\n[/yellow]"
+                            f"[bold green]{t('no_scans_hint')}[/bold green]",
                             border_style="yellow"))
         return
-    t = Table(title=f"Scan History ({len(scans)} scans)",
+    history = Table(title=f"{t('list_scans_title')} ({len(scans)})",
               box=box.ROUNDED, border_style="#6366f1", show_lines=True)
-    t.add_column("ID",      style="dim",    justify="center",min_width=5)
-    t.add_column("Target",  style="#a5b4fc",min_width=38)
-    t.add_column("Date",    style="green",  min_width=20)
-    t.add_column("Findings",style="yellow", justify="center",min_width=10)
+    history.add_column(t('col_id'),      style="dim",    justify="center",min_width=5)
+    history.add_column(t('col_target'),  style="#a5b4fc",min_width=38)
+    history.add_column(t('col_date'),    style="green",  min_width=20)
+    history.add_column(t('col_findings'),style="yellow", justify="center",min_width=10)
     for s in scans:
-        t.add_row(str(s["id"]),s["target"],
+        history.add_row(str(s["id"]),s["target"],
                   s["created_at"][:19].replace("T"," "),str(s["finding_count"]))
-    console.print(t)
+    console.print(history)
 
 if __name__ == "__main__":
     app()

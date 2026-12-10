@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NightX — API Security Testing Module"""
+"""skyX — API Security Testing Module"""
 import asyncio, json, re
 from typing import Dict, List, Optional
 import httpx
@@ -38,7 +38,7 @@ class APITester:
     async def _req(self, method: str, url: str, **kw) -> Optional[httpx.Response]:
         async with self.sem:
             try:
-                h = {"User-Agent":"NightX/1.0","Accept":"application/json",
+                h = {"User-Agent":"skyX/1.0","Accept":"application/json",
                      "Content-Type":"application/json", **kw.pop("headers",{})}
                 async with httpx.AsyncClient(timeout=8, verify=False,
                     follow_redirects=True, headers=h) as c:

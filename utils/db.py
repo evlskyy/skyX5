@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""SQLite database for NightX scan history."""
+"""SQLite database for skyX scan history."""
 import json, sqlite3
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List
 
-DB_DIR  = Path.home() / ".nightx"
+DB_DIR  = Path.home() / ".skyX"
 DB_PATH = DB_DIR / "scans.db"
 
 class Database:

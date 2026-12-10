@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NightX — Operate it like a professional</title>
-<meta name="description" content="A hands-on course for running the NightX web penetration testing framework like a professional.">
+<title>skyX — Operate it like a professional</title>
+<meta name="description" content="A hands-on course for running the skyX web penetration testing framework like a professional.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -277,7 +277,7 @@
 <div class="grid-bg"></div>
 
 <div class="ethics">
-  <b>AUTHORIZED TESTING ONLY —</b> <span>only run NightX against systems you own or have explicit written permission to test. Unauthorized use is illegal.</span>
+  <b>AUTHORIZED TESTING ONLY —</b> <span>only run skyX against systems you own or have explicit written permission to test. Unauthorized use is illegal.</span>
 </div>
 
 <header class="hero">
@@ -286,10 +286,10 @@
     <path d="M0,200 L0,175 L260,160 L520,180 L780,155 L1040,178 L1280,160 L1280,200 Z" fill="#241313" opacity="0.8"/>
   </svg>
   <div class="hero-inner">
-    <div class="term-chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>&nbsp;root@kali: ~/nightx — professional-track</div>
-    <h1 class="wordmark">NIGHTX</h1>
-    <p class="lede">A hands-on course for running NightX the way <em>a working pentester</em> would — recon, headers, fingerprinting, vulnerability scanning, auth testing, and API testing, tied into one repeatable, reportable methodology.</p>
-    <div class="cmd-line"><span class="p">$</span> nightx scan https://target.com <span class="c">-v -t 20</span><span class="cursor"></span></div>
+    <div class="term-chrome"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>&nbsp;root@kali: ~/skyX — professional-track</div>
+    <h1 class="wordmark">skyX</h1>
+    <p class="lede">A hands-on course for running skyX the way <em>a working pentester</em> would — recon, headers, fingerprinting, vulnerability scanning, auth testing, and API testing, tied into one repeatable, reportable methodology.</p>
+    <div class="cmd-line"><span class="p">$</span> skyX scan https://target.com <span class="c">-v -t 20</span><span class="cursor"></span></div>
     <div class="hero-badges">
       <span class="badge">13 modules</span>
       <span class="badge">all 6 scan modules covered</span>
@@ -325,38 +325,38 @@
       <div class="module-eyebrow"><span class="num">00</span>WELCOME</div>
       <h2>What this course is</h2>
       <p class="goal">Get oriented before you run a single scan.</p>
-      <p>NightX is a professional web penetration testing framework — one CLI tying together recon, header analysis, subdomain enumeration, fingerprinting, vulnerability scanning, auth testing, API testing, and reporting. This course doesn't re-explain every flag — the README already does that. It teaches the <em style="color:var(--red-bright);font-style:normal">order</em> and <em style="color:var(--red-bright);font-style:normal">judgment</em> a professional applies so a scan produces a report you'd actually hand to a client.</p>
+      <p>skyX is a professional web penetration testing framework — one CLI tying together recon, header analysis, subdomain enumeration, fingerprinting, vulnerability scanning, auth testing, API testing, and reporting. This course doesn't re-explain every flag — the README already does that. It teaches the <em style="color:var(--red-bright);font-style:normal">order</em> and <em style="color:var(--red-bright);font-style:normal">judgment</em> a professional applies so a scan produces a report you'd actually hand to a client.</p>
       <div class="warn">
         <b>AUTHORIZED TESTING ONLY</b>
-        NightX is for authorized security testing only. Only test systems you own or have explicit written permission to test — unauthorized use is illegal. Confirm scope, testing window, and out-of-scope systems in writing before Module 01.
+        skyX is for authorized security testing only. Only test systems you own or have explicit written permission to test — unauthorized use is illegal. Confirm scope, testing window, and out-of-scope systems in writing before Module 01.
       </div>
-      <div class="tip"><b>WHO THIS IS FOR</b>Someone who has already run <code class="inline">sudo bash install.sh</code> and <code class="inline">nightx --help</code> at least once and wants a repeatable professional workflow instead of one-off commands.</div>
+      <div class="tip"><b>WHO THIS IS FOR</b>Someone who has already run <code class="inline">sudo bash install.sh</code> and <code class="inline">skyX --help</code> at least once and wants a repeatable professional workflow instead of one-off commands.</div>
     </section>
 
     <section class="module" id="m1">
       <div class="module-eyebrow"><span class="num">01</span>MODULE 01</div>
       <h2>Installation &amp; setup</h2>
       <p class="goal">One installer, then verify before you rely on it.</p>
-      <pre><span class="kw">git</span> clone https://github.com/hackops-academy/nightx.git
-<span class="kw">cd</span> nightx
+      <pre><span class="kw">git</span> clone https://github.com/evlskyy/skyX⁵.git
+<span class="kw">cd</span> skyX
 <span class="kw">sudo</span> bash install.sh   <span class="cm"># handles everything automatically</span></pre>
-      <p>NightX targets Kali Linux with Python 3.9+. Once installed, confirm the CLI is on your path and review the command list before your first real engagement:</p>
-      <pre><span class="kw">nightx</span> --help
-<span class="kw">nightx</span> list-scans</pre>
-      <div class="tip"><b>PRO HABIT</b>Run <code class="inline">nightx scan http://testphp.vulnweb.com --skip-subdomains -v</code> once right after install — a known, legal target confirms every module actually works before you point NightX at a client.</div>
-      <p>Uninstalling later is just as direct: <code class="inline">sudo bash /opt/nightx/uninstall.sh</code>.</p>
+      <p>skyX targets Kali Linux with Python 3.9+. Once installed, confirm the CLI is on your path and review the command list before your first real engagement:</p>
+      <pre><span class="kw">skyX</span> --help
+<span class="kw">skyX</span> list-scans</pre>
+      <div class="tip"><b>PRO HABIT</b>Run <code class="inline">skyX scan http://testphp.vulnweb.com --skip-subdomains -v</code> once right after install — a known, legal target confirms every module actually works before you point skyX at a client.</div>
+      <p>Uninstalling later is just as direct: <code class="inline">sudo bash /opt/skyX/uninstall.sh</code>.</p>
     </section>
 
     <section class="module" id="m2">
       <div class="module-eyebrow"><span class="num">02</span>MODULE 02</div>
       <h2>Anatomy of a full scan</h2>
       <p class="goal">Know what <code class="inline">scan</code> actually runs before you run it unattended.</p>
-      <p><code class="inline">nightx scan</code> is the full pentest — all 6 modules in sequence. Everything else in the CLI (<code class="inline">headers</code>, <code class="inline">vuln</code>, <code class="inline">subdomains</code>, <code class="inline">fingerprint</code>, <code class="inline">api</code>) is that same module run in isolation, which is what you reach for once you already know which phase you care about.</p>
+      <p><code class="inline">skyX scan</code> is the full pentest — all 6 modules in sequence. Everything else in the CLI (<code class="inline">headers</code>, <code class="inline">vuln</code>, <code class="inline">subdomains</code>, <code class="inline">fingerprint</code>, <code class="inline">api</code>) is that same module run in isolation, which is what you reach for once you already know which phase you care about.</p>
       <div class="flow">
         <span class="box">headers</span><span class="arrow">→</span><span class="box">subdomains</span><span class="arrow">→</span><span class="box">fingerprint</span><span class="arrow">→</span><span class="box">vuln</span><span class="arrow">→</span><span class="box">auth</span><span class="arrow">→</span><span class="box">api</span><span class="arrow">→</span><span class="box">report</span>
       </div>
-      <pre><span class="kw">nightx</span> scan https://target.com
-<span class="kw">nightx</span> scan https://target.com -v -t 20</pre>
+      <pre><span class="kw">skyX</span> scan https://target.com
+<span class="kw">skyX</span> scan https://target.com -v -t 20</pre>
       <div class="tip"><b>PRO HABIT</b>Run individual modules (Modules 03–08 below) against a new target before you ever hand it to the combined <code class="inline">scan</code> command unattended — you want to know each phase's normal output and normal runtime first.</div>
     </section>
 
@@ -365,7 +365,7 @@
       <h2>Headers module</h2>
       <p class="goal">The fastest, lowest-risk signal you'll get all engagement.</p>
       <p>Checks HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, COOP, CORP, COEP, cookie flags, and information disclosure — then rolls it into a score out of 100.</p>
-      <pre><span class="kw">nightx</span> headers https://target.com</pre>
+      <pre><span class="kw">skyX</span> headers https://target.com</pre>
       <div class="grid-2">
         <div class="kv"><div class="k">Risk to target</div><div class="v">None — read-only HTTP checks</div></div>
         <div class="kv"><div class="k">Best used</div><div class="v">First, before anything else</div></div>
@@ -378,7 +378,7 @@
       <h2>Subdomain enumeration</h2>
       <p class="goal">Map the real attack surface — most of it isn't the URL you were handed.</p>
       <p>Combines DNS brute-force with crt.sh certificate-transparency log lookups, then resolves and live-checks every candidate host.</p>
-      <pre><span class="kw">nightx</span> subdomains target.com \
+      <pre><span class="kw">skyX</span> subdomains target.com \
   -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt \
   -t 100 -o subs.txt</pre>
       <ul>
@@ -393,7 +393,7 @@
       <h2>Fingerprinting</h2>
       <p class="goal">Know what you're actually attacking before you attack it.</p>
       <p>Identifies CMS platforms (WordPress, Drupal, Joomla), WAF/CDN vendors (Cloudflare, Akamai, Imperva, ModSecurity), frontend/backend frameworks (React, Angular, Vue, Laravel, Django), and 40+ sensitive paths.</p>
-      <pre><span class="kw">nightx</span> fingerprint https://target.com</pre>
+      <pre><span class="kw">skyX</span> fingerprint https://target.com</pre>
       <div class="tip"><b>PRO HABIT</b>A detected WAF changes your plan for Module 06 — expect blind/time-based techniques to be noisier and slower to confirm, and budget extra time for false-positive triage rather than assuming a clean read.</div>
     </section>
 
@@ -402,7 +402,7 @@
       <h2>Vulnerability scanning</h2>
       <p class="goal">Where real payloads start leaving your machine.</p>
       <p>Tests for SQL injection, XSS, open redirect, SSRF, path traversal, command injection, CORS misconfiguration, and clickjacking.</p>
-      <pre><span class="kw">nightx</span> vuln https://target.com</pre>
+      <pre><span class="kw">skyX</span> vuln https://target.com</pre>
       <table>
         <tr><th>Class</th><th>What it means for triage</th></tr>
         <tr><td>SQL injection</td><td>Manually confirm before reporting — highest severity, highest false-positive cost</td></tr>
@@ -419,7 +419,7 @@
       <h2>Auth testing</h2>
       <p class="goal">Where a lot of real-world breaches actually start.</p>
       <p>Checks for default credentials, JWT attacks, weak session-token entropy, and missing brute-force protection.</p>
-      <pre><span class="kw">nightx</span> scan https://target.com --skip-vuln --skip-api</pre>
+      <pre><span class="kw">skyX</span> scan https://target.com --skip-vuln --skip-api</pre>
       <div class="tip"><b>PRO HABIT</b>Default-credential findings and weak brute-force protection are the fastest wins to explain to a non-technical client — lead your report's auth section with those before the more abstract JWT/entropy findings.</div>
     </section>
 
@@ -428,7 +428,7 @@
       <h2>API testing</h2>
       <p class="goal">Modern apps leak more through their API than their pages.</p>
       <p>Checks for exposed Swagger/OpenAPI docs, IDOR, GraphQL introspection left enabled, mass assignment, and broken authentication on API routes.</p>
-      <pre><span class="kw">nightx</span> api https://target.com</pre>
+      <pre><span class="kw">skyX</span> api https://target.com</pre>
       <div class="tip"><b>PRO HABIT</b>If fingerprinting (Module 05) flagged a frontend framework like React or Angular, always run this module — those apps almost always ship a JSON API behind the UI that the standard vuln scan alone won't fully exercise.</div>
     </section>
 
@@ -447,18 +447,18 @@
         <tr><td><code class="inline">--skip-vuln</code> / <code class="inline">--skip-auth</code> / <code class="inline">--skip-api</code></td><td>—</td><td>off</td><td>Recon-only pass, or re-running just one phase</td></tr>
       </table>
       <pre><span class="cm"># recon only, nothing active</span>
-<span class="kw">nightx</span> scan https://target.com --skip-vuln --skip-auth --skip-api
+<span class="kw">skyX</span> scan https://target.com --skip-vuln --skip-auth --skip-api
 
 <span class="cm"># faster subdomain-heavy run</span>
-<span class="kw">nightx</span> scan https://target.com --skip-subdomains -t 30</pre>
+<span class="kw">skyX</span> scan https://target.com --skip-subdomains -t 30</pre>
     </section>
 
     <section class="module" id="m10">
       <div class="module-eyebrow"><span class="num">10</span>MODULE 10</div>
       <h2>Reports &amp; history</h2>
       <p class="goal">The deliverable is the point — treat report generation like part of the scan, not an afterthought.</p>
-      <pre><span class="kw">nightx</span> scan https://target.com -f json -o ~/reports
-<span class="kw">nightx</span> list-scans</pre>
+      <pre><span class="kw">skyX</span> scan https://target.com -f json -o ~/reports
+<span class="kw">skyX</span> list-scans</pre>
       <ul>
         <li>Use <code class="inline">html</code> for a client-facing deliverable, <code class="inline">json</code> when you're piping results into your own tooling, and <code class="inline">txt</code> for a quick terminal-friendly diff between two runs.</li>
         <li><code class="inline">list-scans</code> is your audit trail — check it before a follow-up engagement so you're not guessing what was covered last time.</li>
@@ -490,7 +490,7 @@
       <h2>Practice range &amp; next steps</h2>
       <p class="goal">Rehearse the whole methodology somewhere nothing is at stake.</p>
       <p><code class="inline">testphp.vulnweb.com</code> is a public, legal practice target maintained for exactly this kind of testing — use it to run the full methodology from Module 11 end to end before taking on real work.</p>
-      <pre><span class="kw">nightx</span> scan http://testphp.vulnweb.com --skip-subdomains -v</pre>
+      <pre><span class="kw">skyX</span> scan http://testphp.vulnweb.com --skip-subdomains -v</pre>
       <ol>
         <li>Run every module individually against the practice target, then the combined <code class="inline">scan</code>, and compare findings.</li>
         <li>Generate all three report formats (<code class="inline">html</code>, <code class="inline">json</code>, <code class="inline">txt</code>) once so you know what each looks like before a client is waiting on it.</li>
@@ -503,7 +503,7 @@
 </div>
 
 <footer>
-  NIGHTX — built by HackOps Academy · MIT License · <a href="https://github.com/hackops-academy/nightx">View on GitHub</a>
+  skyX — built by HackOps Academy · MIT License · <a href="https://github.com/evlskyy/skyX⁵">View on GitHub</a>
 </footer>
 
 <script>

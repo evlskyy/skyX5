@@ -1,6 +1,6 @@
 #!/bin/bash
 # =============================================================================
-#  NightX v1.0.0 — Professional Web Penetration Testing Framework
+#  skyX v1.0.0 — Professional Web Penetration Testing Framework
 #  Installer — Tested on Kali Linux 2024+
 #  Fixes: pip externally-managed-environment error using Python venv
 #  Usage: sudo bash install.sh
@@ -19,12 +19,13 @@ RESET='\033[0m'
 
 # ── Paths — everything is defined here, change only here ─────────────────────
 SCRIPT_DIR="$(cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")" && pwd)"
-INSTALL_DIR="/opt/nightx"
+INSTALL_DIR="/opt/skyX"
 VENV_DIR="${INSTALL_DIR}/venv"
-BIN_LINK="/usr/local/bin/nightx"
-DESKTOP_FILE="/usr/share/applications/nightx.desktop"
-ICON_SVG="${SCRIPT_DIR}/assets/nightx.svg"
-LOG_FILE="/tmp/nightx_install.log"
+BIN_LINK="/usr/local/bin/skyX"
+DESKTOP_FILE="/usr/share/applications/skyX.desktop"
+ICON_SVG="${SCRIPT_DIR}/assets/skyX.svg"
+LOG_FILE="$(mktemp /tmp/skyX_install.XXXXXX.log)" || { echo "Cannot create log file" >&2; exit 1; }
+chmod 0644 "${LOG_FILE}" 2>/dev/null || true
 REAL_USER="${SUDO_USER:-$USER}"
 REAL_HOME=$(eval echo "~${REAL_USER}")
 
@@ -45,14 +46,14 @@ section() { echo -e "\n${BOLD}${BLUE}━━━ $1 ━━━━━━━━━━
 print_banner() {
     clear
     echo ""
-    echo -e "${BLUE}${BOLD}  ███╗   ██╗██╗ ██████╗ ██╗  ██╗████████╗██╗  ██╗${RESET}"
-    echo -e "${BLUE}${BOLD}  ████╗  ██║██║██╔════╝ ██║  ██║╚══██╔══╝╚██╗██╔╝${RESET}"
-    echo -e "${CYAN}${BOLD}  ██╔██╗ ██║██║██║  ███╗███████║   ██║    ╚███╔╝  ${RESET}"
-    echo -e "${CYAN}${BOLD}  ██║╚██╗██║██║██║   ██║██╔══██║   ██║    ██╔██╗  ${RESET}"
-    echo -e "${BLUE}${BOLD}  ██║ ╚████║██║╚██████╔╝██║  ██║   ██║   ██╔╝ ██╗ ${RESET}"
-    echo -e "${BLUE}${BOLD}  ╚═╝  ╚═══╝╚═╝ ╚═════╝ ╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝${RESET}"
+    printf '%b\n' "${BLUE}${BOLD}      _         __  __${RESET}"
+    printf '%b\n' "${BLUE}${BOLD}  ___| | ___   _\\ \\ / /${RESET}"
+    printf '%b\n' "${CYAN}${BOLD} / __| |/ / | | |\\  / ${RESET}"
+    printf '%b\n' "${CYAN}${BOLD} \\__ \\   <| |_| |/  \\ ${RESET}"
+    printf '%b\n' "${BLUE}${BOLD} |___/_|\\_\\__, /_/\\_${RESET}"
+    printf '%b\n' "${BLUE}${BOLD}           |___/      ${RESET}"
     echo ""
-    echo -e "${BOLD}${CYAN}        NightX v1.0.0 — Web Penetration Testing Framework${RESET}"
+    echo -e "${BOLD}${CYAN}        skyX⁵ v1.0.0 — Web Penetration Testing Framework${RESET}"
     echo -e "${YELLOW}               FOR AUTHORIZED PENETRATION TESTING ONLY${RESET}"
     echo ""
     echo -e "  ${BOLD}Source :[/bold] ${CYAN}${SCRIPT_DIR}${RESET}"
@@ -89,16 +90,16 @@ check_sources() {
     info "Checking source files in: ${SCRIPT_DIR}"
 
     [[ ! -f "${SCRIPT_DIR}/main.py" ]] && \
-        error "main.py not found.\n  Make sure you run: sudo bash install.sh from INSIDE the nightx folder"
+        error "main.py not found.\n  Make sure you run: sudo bash install.sh from INSIDE the skyX folder"
 
     [[ ! -d "${SCRIPT_DIR}/modules" ]] && \
-        error "modules/ folder missing.\n  Re-clone: git clone https://github.com/hackops-academy/nightx.git"
+        error "modules/ folder missing.\n  Re-clone: git clone https://github.com/evlskyy/skyX⁵.git"
 
     [[ ! -d "${SCRIPT_DIR}/utils" ]] && \
         error "utils/ folder missing.\n  Re-clone the repo."
 
     [[ ! -f "${ICON_SVG}" ]] && \
-        error "Icon file not found: ${ICON_SVG}\n  Make sure assets/nightx.svg exists in the repo."
+        error "Icon file not found: ${ICON_SVG}\n  Make sure assets/skyX.svg exists in the repo."
 
     MOD_COUNT=$(ls "${SCRIPT_DIR}/modules/"*.py 2>/dev/null | wc -l)
     UTL_COUNT=$(ls "${SCRIPT_DIR}/utils/"*.py 2>/dev/null | wc -l)
@@ -106,7 +107,7 @@ check_sources() {
     log "main.py found"
     log "modules/ found — ${MOD_COUNT} Python files"
     log "utils/ found — ${UTL_COUNT} Python files"
-    log "assets/nightx.svg found"
+    log "assets/skyX.svg found"
 }
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -135,7 +136,7 @@ install_system_packages() {
 # STEP 3 — Copy tool files FIRST (so INSTALL_DIR exists for venv)
 # ═════════════════════════════════════════════════════════════════════════════
 install_tool_files() {
-    section "Step 3 — Installing NightX Files"
+    section "Step 3 — Installing skyX Files"
 
     # Remove any previous installation cleanly
     if [[ -d "${INSTALL_DIR}" ]]; then
@@ -170,7 +171,7 @@ install_tool_files() {
     chmod 644 "${INSTALL_DIR}/utils/"*.py
     chmod 755 "${INSTALL_DIR}/main.py"
 
-    log "All NightX files installed to ${INSTALL_DIR}"
+    log "All skyX files installed to ${INSTALL_DIR}"
     log "$(ls ${INSTALL_DIR}/modules/*.py | wc -l) module files"
     log "$(ls ${INSTALL_DIR}/utils/*.py | wc -l) utility files"
 }
@@ -182,7 +183,7 @@ install_python_packages() {
     section "Step 4 — Python Virtual Environment & Packages"
 
     info "Creating virtual environment at ${VENV_DIR}..."
-    # VENV_DIR is /opt/nightx/venv which now exists because install_tool_files ran first
+    # VENV_DIR is /opt/skyX/venv which now exists because install_tool_files ran first
     python3 -m venv "${VENV_DIR}" >> "${LOG_FILE}" 2>&1 || \
         error "Failed to create virtual environment.\n  Try: sudo apt install python3-venv python3-full"
 
@@ -222,33 +223,33 @@ install_icons() {
 
         if command -v rsvg-convert &>/dev/null; then
             rsvg-convert -w "${SZ}" -h "${SZ}" "${ICON_SVG}" \
-                -o "${DEST}/nightx.png" >> "${LOG_FILE}" 2>&1 && DONE=$((DONE+1))
+                -o "${DEST}/skyX.png" >> "${LOG_FILE}" 2>&1 && DONE=$((DONE+1))
         elif command -v inkscape &>/dev/null; then
             inkscape \
-                --export-filename="${DEST}/nightx.png" \
+                --export-filename="${DEST}/skyX.png" \
                 --export-width="${SZ}" \
                 --export-height="${SZ}" \
                 "${ICON_SVG}" >> "${LOG_FILE}" 2>&1 && DONE=$((DONE+1))
         elif command -v convert &>/dev/null; then
             convert -background none -resize "${SZ}x${SZ}" \
-                "${ICON_SVG}" "${DEST}/nightx.png" >> "${LOG_FILE}" 2>&1 && DONE=$((DONE+1))
+                "${ICON_SVG}" "${DEST}/skyX.png" >> "${LOG_FILE}" 2>&1 && DONE=$((DONE+1))
         fi
     done
 
     # Scalable SVG (used by modern desktops — scales to any size perfectly)
     mkdir -p /usr/share/icons/hicolor/scalable/apps
-    cp "${ICON_SVG}" /usr/share/icons/hicolor/scalable/apps/nightx.svg
+    cp "${ICON_SVG}" /usr/share/icons/hicolor/scalable/apps/skyX.svg
     log "Scalable SVG icon installed"
 
     # Pixmaps fallback (used by some older Kali desktop versions)
     mkdir -p /usr/share/pixmaps
     if command -v rsvg-convert &>/dev/null; then
         rsvg-convert -w 64 -h 64 "${ICON_SVG}" \
-            -o /usr/share/pixmaps/nightx.png >> "${LOG_FILE}" 2>&1 && \
+            -o /usr/share/pixmaps/skyX.png >> "${LOG_FILE}" 2>&1 && \
             log "Pixmaps fallback icon installed"
     elif command -v convert &>/dev/null; then
         convert -background none -resize "64x64" \
-            "${ICON_SVG}" /usr/share/pixmaps/nightx.png >> "${LOG_FILE}" 2>&1 && \
+            "${ICON_SVG}" /usr/share/pixmaps/skyX.png >> "${LOG_FILE}" 2>&1 && \
             log "Pixmaps fallback icon installed"
     fi
 
@@ -270,50 +271,50 @@ install_desktop_entry() {
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=NightX
+Name=skyX
 GenericName=Web Penetration Testing
-Comment=Professional Web Penetration Testing Framework — NightX v1.0.0
-Exec=bash -c '/opt/nightx/venv/bin/python3 /opt/nightx/main.py --help; exec bash'
-Icon=nightx
+Comment=Professional Web Penetration Testing Framework — skyX v1.0.0
+Exec=bash -c '/opt/skyX/venv/bin/python3 /opt/skyX/main.py --help; exec bash'
+Icon=skyX
 Terminal=true
 StartupNotify=true
 Categories=Network;Security;System;
-Keywords=pentest;security;web;scanner;vulnerability;nightx;recon;hacking;sqli;xss;
+Keywords=pentest;security;web;scanner;vulnerability;skyX;recon;hacking;sqli;xss;
 Actions=FullScan;VulnScan;HeadersCheck;Fingerprint;SubdomainEnum;APITest;ListScans;
 
 [Desktop Action FullScan]
 Name=Full Penetration Scan
-Exec=bash -c 'clear; echo ""; read -p "  NightX > Target URL: " T; /opt/nightx/venv/bin/python3 /opt/nightx/main.py scan "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
+Exec=bash -c 'clear; echo ""; read -p "  skyX > Target URL: " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py scan "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
 Terminal=true
 
 [Desktop Action VulnScan]
 Name=Vulnerability Scan
-Exec=bash -c 'clear; echo ""; read -p "  NightX > Target URL: " T; /opt/nightx/venv/bin/python3 /opt/nightx/main.py vuln "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
+Exec=bash -c 'clear; echo ""; read -p "  skyX > Target URL: " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py vuln "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
 Terminal=true
 
 [Desktop Action HeadersCheck]
 Name=Security Headers Check
-Exec=bash -c 'clear; echo ""; read -p "  NightX > Target URL: " T; /opt/nightx/venv/bin/python3 /opt/nightx/main.py headers "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
+Exec=bash -c 'clear; echo ""; read -p "  skyX > Target URL: " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py headers "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
 Terminal=true
 
 [Desktop Action Fingerprint]
 Name=Web Fingerprinting
-Exec=bash -c 'clear; echo ""; read -p "  NightX > Target URL: " T; /opt/nightx/venv/bin/python3 /opt/nightx/main.py fingerprint "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
+Exec=bash -c 'clear; echo ""; read -p "  skyX > Target URL: " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py fingerprint "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
 Terminal=true
 
 [Desktop Action SubdomainEnum]
 Name=Subdomain Enumeration
-Exec=bash -c 'clear; echo ""; read -p "  NightX > Domain (e.g. example.com): " T; /opt/nightx/venv/bin/python3 /opt/nightx/main.py subdomains "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
+Exec=bash -c 'clear; echo ""; read -p "  skyX > Domain (e.g. example.com): " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py subdomains "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
 Terminal=true
 
 [Desktop Action APITest]
 Name=API Security Testing
-Exec=bash -c 'clear; echo ""; read -p "  NightX > Target URL: " T; /opt/nightx/venv/bin/python3 /opt/nightx/main.py api "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
+Exec=bash -c 'clear; echo ""; read -p "  skyX > Target URL: " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py api "$T" -v; read -p "  Done. Press Enter to close..."; exec bash'
 Terminal=true
 
 [Desktop Action ListScans]
 Name=View Scan History
-Exec=bash -c 'clear; /opt/nightx/venv/bin/python3 /opt/nightx/main.py list-scans; read -p "  Press Enter to close..."; exec bash'
+Exec=bash -c 'clear; /opt/skyX/venv/bin/python3 /opt/skyX/main.py list-scans; read -p "  Press Enter to close..."; exec bash'
 Terminal=true
 DESKTOPEOF
 
@@ -326,7 +327,7 @@ DESKTOPEOF
     # Force desktop environment refresh
     xdg-desktop-menu forceupdate >> "${LOG_FILE}" 2>&1 || true
 
-    log "NightX registered in Applications → Network / Security"
+    log "skyX registered in Applications → Network / Security"
 }
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -340,11 +341,11 @@ create_global_command() {
     # This launcher uses the venv python — bypasses all system pip issues
     cat > "${BIN_LINK}" << 'CMDEOF'
 #!/bin/bash
-exec /opt/nightx/venv/bin/python3 /opt/nightx/main.py "$@"
+exec /opt/skyX/venv/bin/python3 /opt/skyX/main.py "$@"
 CMDEOF
 
     chmod +x "${BIN_LINK}"
-    log "Global command created: nightx"
+    log "Global command created: skyX"
     log "Location: ${BIN_LINK}"
 }
 
@@ -355,18 +356,18 @@ add_shell_aliases() {
     section "Step 8 — Adding Shell Aliases"
 
     local ALIAS_BLOCK='
-# ── NightX ────────────────────────────────────────────────
-alias nightx-scan="/opt/nightx/venv/bin/python3 /opt/nightx/main.py scan"
-alias nightx-vuln="/opt/nightx/venv/bin/python3 /opt/nightx/main.py vuln"
-alias nightx-subs="/opt/nightx/venv/bin/python3 /opt/nightx/main.py subdomains"
-alias nightx-headers="/opt/nightx/venv/bin/python3 /opt/nightx/main.py headers"
-alias nightx-api="/opt/nightx/venv/bin/python3 /opt/nightx/main.py api"
-alias nightx-fp="/opt/nightx/venv/bin/python3 /opt/nightx/main.py fingerprint"
-alias nightx-history="/opt/nightx/venv/bin/python3 /opt/nightx/main.py list-scans"
+# ── skyX ────────────────────────────────────────────────
+alias skyX-scan="/opt/skyX/venv/bin/python3 /opt/skyX/main.py scan"
+alias skyX-vuln="/opt/skyX/venv/bin/python3 /opt/skyX/main.py vuln"
+alias skyX-subs="/opt/skyX/venv/bin/python3 /opt/skyX/main.py subdomains"
+alias skyX-headers="/opt/skyX/venv/bin/python3 /opt/skyX/main.py headers"
+alias skyX-api="/opt/skyX/venv/bin/python3 /opt/skyX/main.py api"
+alias skyX-fp="/opt/skyX/venv/bin/python3 /opt/skyX/main.py fingerprint"
+alias skyX-history="/opt/skyX/venv/bin/python3 /opt/skyX/main.py list-scans"
 # ──────────────────────────────────────────────────────────'
 
     # System-wide bashrc
-    if ! grep -q "NightX" /etc/bash.bashrc 2>/dev/null; then
+    if ! grep -q "skyX" /etc/bash.bashrc 2>/dev/null; then
         echo "${ALIAS_BLOCK}" >> /etc/bash.bashrc
         log "Aliases added to /etc/bash.bashrc"
     else
@@ -375,7 +376,7 @@ alias nightx-history="/opt/nightx/venv/bin/python3 /opt/nightx/main.py list-scan
 
     # User's own shell configs
     for RCFILE in "${REAL_HOME}/.bashrc" "${REAL_HOME}/.zshrc"; do
-        if [[ -f "${RCFILE}" ]] && ! grep -q "NightX" "${RCFILE}" 2>/dev/null; then
+        if [[ -f "${RCFILE}" ]] && ! grep -q "skyX" "${RCFILE}" 2>/dev/null; then
             echo "${ALIAS_BLOCK}" >> "${RCFILE}"
             log "Aliases added to ${RCFILE}"
         fi
@@ -387,10 +388,10 @@ alias nightx-history="/opt/nightx/venv/bin/python3 /opt/nightx/main.py list-scan
 # ═════════════════════════════════════════════════════════════════════════════
 setup_data_dirs() {
     section "Step 9 — Setting Up Data Directories"
-    mkdir -p "${REAL_HOME}/.nightx/reports"
-    chown -R "${REAL_USER}":"${REAL_USER}" "${REAL_HOME}/.nightx" 2>/dev/null || true
-    log "Reports directory : ${REAL_HOME}/.nightx/reports/"
-    log "Scan history DB   : ${REAL_HOME}/.nightx/scans.db  (created on first scan)"
+    mkdir -p "${REAL_HOME}/.skyX/reports"
+    chown -R "${REAL_USER}":"${REAL_USER}" "${REAL_HOME}/.skyX" 2>/dev/null || true
+    log "Reports directory : ${REAL_HOME}/.skyX/reports/"
+    log "Scan history DB   : ${REAL_HOME}/.skyX/scans.db  (created on first scan)"
 }
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -400,25 +401,25 @@ create_uninstaller() {
     cat > "${INSTALL_DIR}/uninstall.sh" << 'UNEOF'
 #!/bin/bash
 echo ""
-echo "  Uninstalling NightX..."
-rm -rf /opt/nightx
-rm -f /usr/local/bin/nightx
-rm -f /usr/share/applications/nightx.desktop
-rm -f /usr/share/icons/hicolor/scalable/apps/nightx.svg
-rm -f /usr/share/pixmaps/nightx.png
+echo "  Uninstalling skyX..."
+rm -rf /opt/skyX
+rm -f /usr/local/bin/skyX
+rm -f /usr/share/applications/skyX.desktop
+rm -f /usr/share/icons/hicolor/scalable/apps/skyX.svg
+rm -f /usr/share/pixmaps/skyX.png
 for SZ in 16 22 24 32 48 64 96 128 256; do
-    rm -f "/usr/share/icons/hicolor/${SZ}x${SZ}/apps/nightx.png"
+    rm -f "/usr/share/icons/hicolor/${SZ}x${SZ}/apps/skyX.png"
 done
 gtk-update-icon-cache -f -t /usr/share/icons/hicolor/ 2>/dev/null || true
 update-desktop-database /usr/share/applications/ 2>/dev/null || true
-sed -i '/── NightX ──/,/──────────────────────────────────────────────────────────/d' \
+sed -i '/── skyX ──/,/──────────────────────────────────────────────────────────/d' \
     /etc/bash.bashrc 2>/dev/null || true
-echo "  ✓ NightX has been removed."
-echo "  Your scan reports in ~/.nightx/ have been kept."
+echo "  ✓ skyX has been removed."
+echo "  Your scan reports in ~/.skyX/ have been kept."
 echo ""
 UNEOF
     chmod +x "${INSTALL_DIR}/uninstall.sh"
-    log "Uninstaller created: sudo bash /opt/nightx/uninstall.sh"
+    log "Uninstaller created: sudo bash /opt/skyX/uninstall.sh"
 }
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -428,15 +429,15 @@ verify_installation() {
     section "Step 11 — Verifying Installation"
 
     # Test 1: venv python runs the tool
-    if "${VENV_DIR}/bin/python3" /opt/nightx/main.py --help > /dev/null 2>&1; then
+    if "${VENV_DIR}/bin/python3" /opt/skyX/main.py --help > /dev/null 2>&1; then
         log "Tool runs correctly via venv Python"
     else
-        error "Tool failed to run.\n  Try running manually:\n  ${VENV_DIR}/bin/python3 /opt/nightx/main.py --help"
+        error "Tool failed to run.\n  Try running manually:\n  ${VENV_DIR}/bin/python3 /opt/skyX/main.py --help"
     fi
 
     # Test 2: global command exists and is executable
     if [[ -x "${BIN_LINK}" ]]; then
-        log "Global command works: nightx"
+        log "Global command works: skyX"
     else
         warn "Global command issue at ${BIN_LINK}"
     fi
@@ -449,7 +450,7 @@ verify_installation() {
     fi
 
     # Test 4: icon installed
-    if [[ -f "/usr/share/icons/hicolor/scalable/apps/nightx.svg" ]]; then
+    if [[ -f "/usr/share/icons/hicolor/scalable/apps/skyX.svg" ]]; then
         log "Icon installed in system theme"
     else
         warn "Scalable icon missing — may not show in app menu"
@@ -467,22 +468,22 @@ verify_installation() {
 print_success() {
     echo ""
     echo -e "${GREEN}${BOLD}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}"
-    echo -e "${GREEN}${BOLD}   ✅  NightX v1.0.0 Installed Successfully!${RESET}"
+    echo -e "${GREEN}${BOLD}   ✅  skyX v1.0.0 Installed Successfully!${RESET}"
     echo -e "${GREEN}${BOLD}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}"
     echo ""
     echo -e "${BOLD}${CYAN}  ── Use in terminal right now ──────────────────────────${RESET}"
-    echo -e "  ${BOLD}nightx --help${RESET}"
-    echo -e "  ${BOLD}nightx scan https://target.com${RESET}"
-    echo -e "  ${BOLD}nightx headers https://target.com${RESET}"
-    echo -e "  ${BOLD}nightx vuln https://target.com${RESET}"
-    echo -e "  ${BOLD}nightx subdomains target.com${RESET}"
-    echo -e "  ${BOLD}nightx api https://target.com${RESET}"
-    echo -e "  ${BOLD}nightx fingerprint https://target.com${RESET}"
-    echo -e "  ${BOLD}nightx list-scans${RESET}"
+    echo -e "  ${BOLD}skyX --help${RESET}"
+    echo -e "  ${BOLD}skyX scan https://target.com${RESET}"
+    echo -e "  ${BOLD}skyX headers https://target.com${RESET}"
+    echo -e "  ${BOLD}skyX vuln https://target.com${RESET}"
+    echo -e "  ${BOLD}skyX subdomains target.com${RESET}"
+    echo -e "  ${BOLD}skyX api https://target.com${RESET}"
+    echo -e "  ${BOLD}skyX fingerprint https://target.com${RESET}"
+    echo -e "  ${BOLD}skyX list-scans${RESET}"
     echo ""
     echo -e "${BOLD}${CYAN}  ── Desktop App ─────────────────────────────────────────${RESET}"
-    echo -e "  ${YELLOW}Applications → Kali Linux → Web Application Analysis → NightX${RESET}"
-    echo -e "  ${YELLOW}Applications → Network → NightX${RESET}"
+    echo -e "  ${YELLOW}Applications → Kali Linux → Web Application Analysis → skyX${RESET}"
+    echo -e "  ${YELLOW}Applications → Network → skyX${RESET}"
     echo -e "  Right-click the icon for 7 quick-action scan shortcuts"
     echo ""
     echo -e "${BOLD}${CYAN}  ── Icon not visible yet? ───────────────────────────────${RESET}"
@@ -490,14 +491,14 @@ print_success() {
     echo -e "  Or:  Log out and log back in"
     echo ""
     echo -e "${BOLD}${CYAN}  ── File locations ──────────────────────────────────────${RESET}"
-    echo -e "  Tool    : ${YELLOW}/opt/nightx/${RESET}"
-    echo -e "  VEnv    : ${YELLOW}/opt/nightx/venv/${RESET}"
-    echo -e "  Command : ${YELLOW}/usr/local/bin/nightx${RESET}"
-    echo -e "  Reports : ${YELLOW}${REAL_HOME}/.nightx/reports/${RESET}"
-    echo -e "  History : ${YELLOW}${REAL_HOME}/.nightx/scans.db${RESET}"
+    echo -e "  Tool    : ${YELLOW}/opt/skyX/${RESET}"
+    echo -e "  VEnv    : ${YELLOW}/opt/skyX/venv/${RESET}"
+    echo -e "  Command : ${YELLOW}/usr/local/bin/skyX${RESET}"
+    echo -e "  Reports : ${YELLOW}${REAL_HOME}/.skyX/reports/${RESET}"
+    echo -e "  History : ${YELLOW}${REAL_HOME}/.skyX/scans.db${RESET}"
     echo ""
     echo -e "${BOLD}${CYAN}  ── Uninstall ────────────────────────────────────────────${RESET}"
-    echo -e "  ${BOLD}sudo bash /opt/nightx/uninstall.sh${RESET}"
+    echo -e "  ${BOLD}sudo bash /opt/skyX/uninstall.sh${RESET}"
     echo ""
     echo -e "${RED}  ⚠  For authorized penetration testing only${RESET}"
     echo ""
@@ -512,17 +513,25 @@ main() {
 
     print_banner
     check_root
+
+    # Remove old NightX install so stale banner/command cannot linger
+    if [ -d /opt/nightx ]; then
+        rm -rf /opt/nightx
+        log "Removed old /opt/nightx"
+    fi
+    rm -f /usr/local/bin/nightx
+
     check_python
     check_sources
 
     # IMPORTANT ORDER:
     # 1. Install system packages first
-    # 2. Copy tool files (creates /opt/nightx/)
-    # 3. Create venv INSIDE /opt/nightx/venv/ (after dir exists)
+    # 2. Copy tool files (creates /opt/skyX/)
+    # 3. Create venv INSIDE /opt/skyX/venv/ (after dir exists)
     # 4. Install packages into venv
     install_system_packages
-    install_tool_files          # Creates /opt/nightx/
-    install_python_packages     # Creates /opt/nightx/venv/ AFTER dir exists
+    install_tool_files          # Creates /opt/skyX/
+    install_python_packages     # Creates /opt/skyX/venv/ AFTER dir exists
 
     install_icons
     install_desktop_entry

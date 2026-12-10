@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NightX — Security Headers Checker Module"""
+"""skyX — Security Headers Checker Module"""
 import asyncio
 from typing import Dict, List, Optional
 import httpx
@@ -40,7 +40,7 @@ class HeaderChecker:
         console.print(f"\n[bold cyan]🛡️  Checking Security Headers:[/bold cyan] [white]{self.target}[/white]")
         try:
             async with httpx.AsyncClient(timeout=10, verify=False, follow_redirects=True,
-                                         headers={"User-Agent":"NightX/1.0"}) as client:
+                                         headers={"User-Agent":"skyX/1.0"}) as client:
                 resp = await client.get(self.target)
         except Exception as e:
             console.print(f"[red]  ✗ Connection failed: {e}[/red]")

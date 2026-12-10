@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NightX — Vulnerability Scanner Module"""
+"""skyX — Vulnerability Scanner Module"""
 import asyncio, re, urllib.parse
 from typing import Dict, List, Optional
 from bs4 import BeautifulSoup

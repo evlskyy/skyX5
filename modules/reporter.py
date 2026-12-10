@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NightX — Report Generator Module"""
+"""skyX — Report Generator Module"""
 import json
 from datetime import datetime
 from pathlib import Path
@@ -14,7 +14,7 @@ HTML = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>NightX — Penetration Test Report</title>
+<title>skyX — Penetration Test Report</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap');
 :root{--bg:#07071a;--surf:#0f0f2e;--surf2:#1a1a3a;--border:#2d2b6b;--accent:#6366f1;--accent2:#4338ca;--light:#a5b4fc;--text:#e0e7ff;--muted:#6b7280;--critical:#ff2020;--high:#ff6020;--medium:#ffd020;--low:#20c0ff;--info:#8080ff;}
@@ -95,7 +95,7 @@ tr:hover td{background:var(--surf2);}
 <header class="hdr">
   <div class="hdr-grid">
     <div>
-      <div class="tool-label">NightX · Penetration Test Report</div>
+      <div class="tool-label">skyX · Penetration Test Report</div>
       <h1 class="title">Security Assessment Report</h1>
       <div class="meta">
         <div class="meta-item"><span class="label">Target</span><div class="val">{{TARGET}}</div></div>
@@ -140,7 +140,7 @@ tr:hover td{background:var(--surf2);}
   </section>
 </main>
 <footer class="ftr">
-  <span class="ftr-txt">NightX v1.0.0 · Generated {{GEN}}</span>
+  <span class="ftr-txt">skyX v1.0.0 · Generated {{GEN}}</span>
   <span class="ftr-txt">FOR AUTHORIZED PENETRATION TESTING ONLY</span>
 </footer>
 </body></html>"""
@@ -242,22 +242,22 @@ class ReportGenerator:
             "{{GEN}}": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         }.items():
             html = html.replace(k, str(v))
-        fname = self.output_dir / f"nightx_{domain.replace('.','_')}_{ts}.html"
+        fname = self.output_dir / f"skyX_{domain.replace('.','_')}_{ts}.html"
         fname.write_text(html, encoding="utf-8")
         console.print(f"[green]✅ HTML report: {fname}[/green]")
         return str(fname)
 
     def _json(self, domain: str, ts: str) -> str:
-        fname = self.output_dir / f"nightx_{domain.replace('.','_')}_{ts}.json"
+        fname = self.output_dir / f"skyX_{domain.replace('.','_')}_{ts}.json"
         fname.write_text(json.dumps(self.results, indent=2, default=str))
         console.print(f"[green]✅ JSON report: {fname}[/green]")
         return str(fname)
 
     def _txt(self, domain: str, ts: str) -> str:
-        fname = self.output_dir / f"nightx_{domain.replace('.','_')}_{ts}.txt"
+        fname = self.output_dir / f"skyX_{domain.replace('.','_')}_{ts}.txt"
         all_f = (self.results.get("vulnerabilities",[]) + self.results.get("auth_findings",[]) +
                  self.results.get("api_findings",[]) + self.results.get("header_findings",[]))
-        lines = ["="*60,"NIGHTX — PENETRATION TEST REPORT","="*60,
+        lines = ["="*60,"skyX — PENETRATION TEST REPORT","="*60,
                  f"Target : {self.results.get('target','')}",
                  f"Started: {self.results.get('start_time','')}","","FINDINGS","-"*40]
         for f in all_f:

@@ -1,0 +1,48 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=skyX
+GenericName=Web Penetration Testing
+Comment=Professional Web Penetration Testing Framework v1.0.0
+Exec=bash -c '/opt/skyX/venv/bin/python3 /opt/skyX/main.py --help; exec bash'
+Icon=skyX
+Terminal=true
+StartupNotify=true
+Categories=Network;Security;System;
+Keywords=pentest;security;web;scanner;vulnerability;skyX;recon;hacking;
+Actions=FullScan;VulnScan;HeadersCheck;Fingerprint;SubdomainEnum;APITest;ListScans;
+
+[Desktop Action FullScan]
+Name=Full Penetration Scan
+Exec=bash -c 'clear; read -p "  skyX Target URL: " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py scan "$T" -v; read -p "  Done. Press Enter..."; exec bash'
+Terminal=true
+
+[Desktop Action VulnScan]
+Name=Vulnerability Scan
+Exec=bash -c 'clear; read -p "  skyX Target URL: " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py vuln "$T" -v; read -p "  Done. Press Enter..."; exec bash'
+Terminal=true
+
+[Desktop Action HeadersCheck]
+Name=Security Headers Check
+Exec=bash -c 'clear; read -p "  skyX Target URL: " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py headers "$T" -v; read -p "  Done. Press Enter..."; exec bash'
+Terminal=true
+
+[Desktop Action Fingerprint]
+Name=Web Fingerprinting
+Exec=bash -c 'clear; read -p "  skyX Target URL: " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py fingerprint "$T" -v; read -p "  Done. Press Enter..."; exec bash'
+Terminal=true
+
+[Desktop Action SubdomainEnum]
+Name=Subdomain Enumeration
+Exec=bash -c 'clear; read -p "  skyX Domain: " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py subdomains "$T" -v; read -p "  Done. Press Enter..."; exec bash'
+Terminal=true
+
+[Desktop Action APITest]
+Name=API Security Testing
+Exec=bash -c 'clear; read -p "  skyX Target URL: " T; /opt/skyX/venv/bin/python3 /opt/skyX/main.py api "$T" -v; read -p "  Done. Press Enter..."; exec bash'
+Terminal=true
+
+[Desktop Action ListScans]
+Name=View Scan History
+Exec=bash -c 'clear; /opt/skyX/venv/bin/python3 /opt/skyX/main.py list-scans; read -p "  Press Enter..."; exec bash'
+Terminal=true

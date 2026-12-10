@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NightX — Web Fingerprinting Module"""
+"""skyX — Web Fingerprinting Module"""
 import asyncio
 from typing import Dict, List, Optional
 from urllib.parse import urljoin

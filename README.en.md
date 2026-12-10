@@ -1,9 +1,8 @@
-
 <p align="center">
-  <img src="assets/nightx_banner.png" alt="Nightx, made by HackOps Academy" width="100%">
+  <img src="assets/skyX_banner.png" alt="skyX⁵, made with 🖤" width="100%">
 </p>
 
-### Professional Web Penetration Testing Framework
+### Professional Web Penetration Testing Framework 🐞
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-Kali%20Linux-557C94?style=for-the-badge&logo=linux&logoColor=white)](https://kali.org)
@@ -14,19 +13,50 @@
 
 **⚠️ FOR AUTHORIZED PENETRATION TESTING ONLY ⚠️**
 
-</div>
+<p align="center">
+  <a href="#bahasa-indonesia"><img alt="Bahasa Indonesia" src="https://img.shields.io/badge/Bahasa_Indonesia-id-6366f1?style=for-the-badge"></a>
+  <a href="#english"><img alt="English" src="https://img.shields.io/badge/English-en-3d7fd6?style=for-the-badge"></a>
+</p>
+
+**Other language:** [Bahasa Indonesia](README.id.md)
 
 ---
 
 <p align="center">
-  <img src="assets/nightx-logo.png" alt="Nightx, made by HackOps Academy" width="240">
+  <img src="assets/skyX-logo.png" alt="skyX⁵, made with 🖤" width="240">
 </p>
+
+<a id="bahasa-indonesia"></a>
+## 🇮🇩 Bahasa Indonesia
+
+skyX⁵ adalah framework pengujian penetrasi web modular dan async. Ia menggabungkan recon, fingerprinting, pemindaian vuln, pengujian auth, dan audit API ke dalam satu tools dengan laporan HTML/JSON/TXT .
+
+```bash
+git clone https://github.com/evlskyy/skyX⁵.git
+cd skyX
+sudo bash install.sh
+skyX --lang id --help
+```
+
+<a id="english"></a>
+## 🇬🇧 English
+
+skyX⁵ is a modular, async web penetration testing framework. It combines recon, fingerprinting, vuln scanning, auth testing, and API auditing into one tool with professional HTML/JSON/TXT reports.
+
+```bash
+git clone https://github.com/evlskyy/skyX⁵.git
+cd skyX
+sudo bash install.sh
+skyX --lang en --help
+```
+
+---
 
 ## ⚙️ Installation
 
 ```bash
-git clone https://github.com/hackops-academy/nightx.git
-cd nightx
+git clone https://github.com/evlskyy/skyX⁵.git
+cd skyX
 sudo bash install.sh
 ```
 
@@ -37,16 +67,18 @@ Done. The installer handles everything automatically.
 ## 🚀 Usage
 
 ```bash
-nightx --help
-nightx scan https://target.com
-nightx scan https://target.com -v -t 20
-nightx headers https://target.com
-nightx vuln https://target.com
-nightx subdomains target.com
-nightx fingerprint https://target.com
-nightx api https://target.com
-nightx list-scans
+skyX --help
+skyX scan https://target.com
+skyX scan https://target.com -v -t 20
+skyX headers https://target.com
+skyX vuln https://target.com
+skyX subdomains target.com
+skyX fingerprint https://target.com
+skyX api https://target.com
+skyX list-scans
 ```
+
+Choose a language with `skyX --lang id ...` or `skyX --lang en ...`. It can go before or after a command, or set `SKYX_LANG=id` / `SKYX_LANG=en`.
 
 ---
 
@@ -84,24 +116,24 @@ nightx list-scans
 
 ```bash
 # Full verbose scan
-nightx scan https://target.com -v -t 20
+skyX scan https://target.com -v -t 20
 
 # JSON report
-nightx scan https://target.com -f json -o ~/reports
+skyX scan https://target.com -f json -o ~/reports
 
 # Skip slow subdomain phase
-nightx scan https://target.com --skip-subdomains -t 30
+skyX scan https://target.com --skip-subdomains -t 30
 
 # Recon only
-nightx scan https://target.com --skip-vuln --skip-auth --skip-api
+skyX scan https://target.com --skip-vuln --skip-auth --skip-api
 
 # Subdomain enum with SecLists
-nightx subdomains target.com \
+skyX subdomains target.com \
   -w /usr/share/seclists/Discovery/DNS/subdomains-top1million-5000.txt \
   -t 100 -o subs.txt
 
 # Legal practice target
-nightx scan http://testphp.vulnweb.com --skip-subdomains -v
+skyX scan http://testphp.vulnweb.com --skip-subdomains -v
 ```
 
 ---
@@ -122,13 +154,13 @@ nightx scan http://testphp.vulnweb.com --skip-subdomains -v
 ## 📁 Structure
 
 ```
-nightx/
+skyX/
 ├── main.py                 ← CLI entry point
 ├── install.sh              ← One-command installer
 ├── requirements.txt
-├── nightx.desktop          ← Desktop app entry
+├── skyX.desktop          ← Desktop app entry
 ├── assets/
-│   └── nightx.svg          ← App icon
+│   └── skyX.svg          ← App icon
 ├── modules/
 │   ├── header_checker.py
 │   ├── subdomain_enum.py
@@ -139,31 +171,30 @@ nightx/
 │   └── reporter.py
 └── utils/
     ├── db.py
+    ├── i18n.py
     └── logger.py
 ```
 
 ---
 
-## 📖 Learn more
-
-- **[Full course — hackops-academy.github.io/nightx](https://hackops-academy.github.io/nightx/)**
-
 ## 🗑️ Uninstall
 
 ```bash
-sudo bash /opt/nightx/uninstall.sh
+sudo bash /opt/skyX/uninstall.sh
 ```
 
 ---
 
 ## ⚖️ Legal
 
-NightX is for authorized security testing only. Only test systems you own or have explicit written permission to test. Unauthorized use is illegal.
+skyX⁵ is for authorized security testing only. Only test systems you own or have explicit written permission to test. Unauthorized use is illegal.
 
 ---
 
 <div align="center">
 
-**NightX v1.0.0** · Built by [HackOps Academy](https://github.com/hackops-academy) · MIT License
+**skyX⁵ v1.0.0** 
+
+Icon cobra: delapouite, game-icons.net, CC-BY 3.0 | iamsky⁵ made with 🖤
 
 </div>
