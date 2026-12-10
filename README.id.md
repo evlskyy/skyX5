@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/skyX_banner.png" alt="skyX⁵, made with 🖤" width="100%">
+  <img src="assets/skyX⁵.svg" alt="skyX⁵, made with 🖤" width="100%">
 </p>
 
 ### Framework Penetrasi Web Profesional 🐞
@@ -134,7 +134,8 @@ skyX/
 ├── requirements.txt
 ├── skyX.desktop          ← Entry desktop
 ├── assets/
-│   └── skyX.svg          ← Ikon aplikasi
+│   ├── skyX.svg          ← Ikon aplikasi
+│   └── skyX⁵.svg         ← Banner README
 ├── modules/
 │   ├── header_checker.py
 │   ├── subdomain_enum.py
