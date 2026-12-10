@@ -32,7 +32,7 @@
 skyX⁵ adalah framework pengujian penetrasi web modular dan async. Ia menggabungkan recon, fingerprinting, pemindaian vuln, pengujian auth, dan audit API ke dalam satu tools dengan laporan HTML/JSON/TXT .
 
 ```bash
-git clone https://github.com/evlskyy/skyX⁵.git
+git clone https://github.com/evlskyy/skyX5.git
 cd skyX
 sudo bash install.sh
 skyX --lang id --help
@@ -44,7 +44,7 @@ skyX --lang id --help
 skyX⁵ is a modular, async web penetration testing framework. It combines recon, fingerprinting, vuln scanning, auth testing, and API auditing into one tool with professional HTML/JSON/TXT reports.
 
 ```bash
-git clone https://github.com/evlskyy/skyX⁵.git
+git clone https://github.com/evlskyy/skyX5.git
 cd skyX
 sudo bash install.sh
 skyX --lang en --help
@@ -55,7 +55,7 @@ skyX --lang en --help
 ## ⚙️ Installation
 
 ```bash
-git clone https://github.com/evlskyy/skyX⁵.git
+git clone https://github.com/evlskyy/skyX5.git
 cd skyX
 sudo bash install.sh
 ```

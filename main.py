@@ -2,7 +2,7 @@
 """
 skyX - Professional Web Penetration Testing Framework
 Author  : HackOps Academy
-GitHub  : https://github.com/evlskyy/skyX⁵
+GitHub  : https://github.com/evlskyy/skyX5
 Version : 1.0.0
 License : MIT
 """

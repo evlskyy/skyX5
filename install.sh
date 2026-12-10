@@ -93,7 +93,7 @@ check_sources() {
         error "main.py not found.\n  Make sure you run: sudo bash install.sh from INSIDE the skyX folder"
 
     [[ ! -d "${SCRIPT_DIR}/modules" ]] && \
-        error "modules/ folder missing.\n  Re-clone: git clone https://github.com/evlskyy/skyX⁵.git"
+        error "modules/ folder missing.\n  Re-clone: git clone https://github.com/evlskyy/skyX5.git"
 
     [[ ! -d "${SCRIPT_DIR}/utils" ]] && \
         error "utils/ folder missing.\n  Re-clone the repo."

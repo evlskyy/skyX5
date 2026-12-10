@@ -29,7 +29,7 @@
 ## ⚙️ Instalasi
 
 ```bash
-git clone https://github.com/evlskyy/skyX⁵.git
+git clone https://github.com/evlskyy/skyX5.git
 cd skyX
 sudo bash install.sh
 ```
